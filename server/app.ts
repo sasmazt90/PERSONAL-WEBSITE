@@ -222,9 +222,17 @@ export function createApp() {
     fs.copyFileSync(seedPath, targetPath);
   };
 
+  // Railway keeps live edits in a mounted volume, so normalize stale links without overwriting it.
+  const parseSiteData = (raw: string) =>
+    JSON.parse(raw, (key, value) =>
+      key === "url" && value === "https://www.seetheimpact.info/"
+        ? "https://seetheimpact.sasmaz.digital/"
+        : value,
+    );
+
   const readPortfolio = () => {
     ensureDataFile(dataPath);
-    return JSON.parse(fs.readFileSync(dataPath, "utf8"));
+    return parseSiteData(fs.readFileSync(dataPath, "utf8"));
   };
   const writePortfolio = (payload: unknown) => {
     fs.mkdirSync(path.dirname(dataPath), { recursive: true });
@@ -272,7 +280,7 @@ export function createApp() {
   };
   const readSiteContent = () => {
     ensureDataFile(siteContentPath);
-    return mergeSeedProducts(JSON.parse(fs.readFileSync(siteContentPath, "utf8")));
+    return mergeSeedProducts(parseSiteData(fs.readFileSync(siteContentPath, "utf8")));
   };
   const writeSiteContent = (payload: unknown) => {
     fs.mkdirSync(path.dirname(siteContentPath), { recursive: true });

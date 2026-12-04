@@ -918,7 +918,7 @@
         "tr": "Sosyal etkileri olcmek ve gorsellestirilmek icin STKlar ve sosyal isletmelerin katkilarini izlemesine olanak taniyarak sosyal etki platformu",
         "de": "Plattform zur Messung und Visualisierung sozialer Wirkung fuer NGOs und Sozialunternehmen"
       },
-      "url": "https://www.seetheimpact.info/",
+      "url": "https://seetheimpact.sasmaz.digital/",
       "image": "/assets/apps/images/see-the-impact.webp",
       "videoUrl": "https://youtube.com/shorts/qZj16uAWSas?feature=share",
       "ctaButtons": [
@@ -937,7 +937,7 @@
             "de": "Probieren"
           },
           "type": "link",
-          "url": "https://www.seetheimpact.info/"
+          "url": "https://seetheimpact.sasmaz.digital/"
         }
       ],
       "tags": [
