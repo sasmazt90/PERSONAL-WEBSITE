@@ -33,6 +33,8 @@ export default function VideoModal({
 
   if (!isOpen) return null;
 
+  const isLocalVideo = /^\/assets\/apps\/videos\/[a-z0-9_-]+\.mp4$/i.test(videoUrl);
+
   // Convert YouTube URLs to embed format
   const getEmbedUrl = (url: string) => {
     let videoId = "";
@@ -71,14 +73,25 @@ export default function VideoModal({
           className="relative w-full bg-black"
           style={{ paddingBottom: "56.25%" }}
         >
-          <iframe
-            className="absolute inset-0 w-full h-full"
-            src={getEmbedUrl(videoUrl)}
-            title={t("action.videoDemo")}
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          {isLocalVideo ? (
+            <video
+              aria-label={t("action.videoDemo")}
+              className="absolute inset-0 w-full h-full object-contain"
+              src={videoUrl}
+              autoPlay
+              controls
+              playsInline
+            />
+          ) : (
+            <iframe
+              className="absolute inset-0 w-full h-full"
+              src={getEmbedUrl(videoUrl)}
+              title={t("action.videoDemo")}
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          )}
         </div>
       </div>
     </div>

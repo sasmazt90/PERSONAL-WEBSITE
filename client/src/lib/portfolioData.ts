@@ -502,12 +502,10 @@ export const projects = [
     category: 'vibe',
     title: '360 Real Estate Suite',
     description: { en: 'Comprehensive real estate management web application with CRM, property listing, tenant management, and financial reporting capabilities', tr: 'CRM, gayrimenkul listeleme, kiracı yönetimi ve finansal raporlama yetenekleri ile kapsamlı gayrimenkul yönetim web uygulaması', de: 'Umfassende Immobilienverwaltungs-Webanwendung mit CRM, Immobilienauflistung und Finanzberichterstattung' },
-    url: 'https://www.360estatesuite.com/',
     image: '/assets/apps/images/360-estate-suite.webp',
-    videoUrl: 'https://youtube.com/shorts/4g_5AYje-8o?feature=share',
+    videoUrl: '/assets/apps/videos/360-estate-suite.mp4',
     ctaButtons: [
       { label: { en: 'See Demo', tr: 'Demoyu Gör', de: 'Demo ansehen' }, type: 'video' },
-      { label: { en: 'Go To App', tr: 'Uygulamaya Git', de: 'Zur App' }, type: 'link', url: 'https://www.360estatesuite.com/' },
     ],
     tags: [
       { name: 'Web App', category: 'Platform', color: 'bg-orange-100 text-orange-700' },

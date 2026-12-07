@@ -232,7 +232,25 @@ export function createApp() {
 
   const readPortfolio = () => {
     ensureDataFile(dataPath);
-    return parseSiteData(fs.readFileSync(dataPath, "utf8"));
+    const portfolio = parseSiteData(fs.readFileSync(dataPath, "utf8"));
+    // The Railway volume can still hold the legacy app card after the seed is updated.
+    // Apply the same display change to that exact card without rewriting the volume.
+    if (Array.isArray(portfolio?.projects)) {
+      const legacyAppUrl = "https://www.360estatesuite.com/";
+      portfolio.projects = portfolio.projects.map((project: any) => {
+        if (project?.title !== "360 Real Estate Suite" || project.url !== legacyAppUrl) return project;
+        const updated = {
+          ...project,
+          videoUrl: "/assets/apps/videos/360-estate-suite.mp4",
+          ctaButtons: [
+            { label: { en: "See Demo", tr: "Demoyu Gör", de: "Demo ansehen" }, type: "video" },
+          ],
+        };
+        delete updated.url;
+        return updated;
+      });
+    }
+    return portfolio;
   };
   const writePortfolio = (payload: unknown) => {
     fs.mkdirSync(path.dirname(dataPath), { recursive: true });
