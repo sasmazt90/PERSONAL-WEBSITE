@@ -298,7 +298,17 @@ export function createApp() {
   };
   const readSiteContent = () => {
     ensureDataFile(siteContentPath);
-    return mergeSeedProducts(parseSiteData(fs.readFileSync(siteContentPath, "utf8")));
+    const content = mergeSeedProducts(parseSiteData(fs.readFileSync(siteContentPath, "utf8")));
+    if (Array.isArray(content?.aiProducts)) {
+      content.aiProducts = content.aiProducts.map((product: any) => {
+        if (product?.title !== "360 Real Estate Suite" ||
+            product.url !== "https://www.360estatesuite.com/") return product;
+        const updated = { ...product, video: "/assets/apps/videos/360-estate-suite.mp4" };
+        delete updated.url;
+        return updated;
+      });
+    }
+    return content;
   };
   const writeSiteContent = (payload: unknown) => {
     fs.mkdirSync(path.dirname(siteContentPath), { recursive: true });

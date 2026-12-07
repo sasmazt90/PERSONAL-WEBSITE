@@ -610,7 +610,6 @@ export const aiProducts = [
     category: "AI-powered PropTech SaaS",
     image: "/assets/apps/images/360-estate-suite.webp",
     video: "/assets/apps/videos/360-estate-suite.mp4",
-    url: "https://www.360estatesuite.com/",
     summary:
       "Property intelligence platform for virtual staging, listing workflows, operational management and immersive showcasing.",
     outcome:
