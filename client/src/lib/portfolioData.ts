@@ -505,7 +505,7 @@ export const projects = [
     image: '/assets/apps/images/360-estate-suite.webp',
     videoUrl: '/assets/apps/videos/360-estate-suite.mp4',
     ctaButtons: [
-      { label: { en: 'See Demo', tr: 'Demoyu Gör', de: 'Demo ansehen' }, type: 'video' },
+      { label: { en: 'See Demo', tr: 'Demoyu Gör', de: 'Demo ansehen' }, type: 'video', url: undefined },
     ],
     tags: [
       { name: 'Web App', category: 'Platform', color: 'bg-orange-100 text-orange-700' },
