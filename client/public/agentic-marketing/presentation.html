@@ -740,9 +740,10 @@ filter.onkeydown=e=>{
 function syncNav(){
  const prior=items.querySelector('[aria-current]');if(prior)prior.removeAttribute('aria-current');
  navRows[active.id].setAttribute('aria-current','page');
- branches.forEach((v,i)=>{v.classList.toggle('chosen',i+1===active.chapter)});locate();
+ branches.forEach((v,i)=>{v.classList.toggle('chosen',i+1===active.chapter)});
  $('resume').hidden=pos<mainLength||(active.id===150&&closingFromMain);
  $('resume').textContent='← Return to '+pages[order[lastMain]].num;
+ locate();
  $('counter').textContent=active.num;$('prev').disabled=pos===0||pos===mainLength;
  $('next').disabled=pos===order.length-1;
  $('next').title=$('next').disabled?'End of section':pages[order[nextIndex()]].label;
