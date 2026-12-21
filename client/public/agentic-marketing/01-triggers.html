@@ -365,8 +365,8 @@ sch · Scheduler — GitHub Actions call scripts/run_scheduled.py: hourly 05:23-
 plan · Planner — Parses scope and exclusions, selects tasks from concept rules, resolves RACI (one accountable per unit), adds the services and human approvals the plan needs. Unclear scope or task: it asks and starts nothing.
 dag · Task Bus DAG — The plan becomes one DAG: services first (DAT, CDS, FLT, PAC, CALC, MEM, ARC), then specialist units, then FIN and VAL checks, then the approvals. The communication matrix is enforced on every edge.
 gate · Feed gate — Before any data job: integrity check, parent jobs, critical feeds, required feeds. A job whose feeds are not OK or DEMO is skipped with its reason; unusable feeds drop out of the rule scan, so their incidents are held, not resolved.
-rules · Rule scan — Threshold rules on computed metrics (for example fleet over 92%, EU POAS under 1.25, US CPA over 45 USD, SRM). A finding that already has a ticket for the same incident is not dispatched again.
-pol · LLM policy — template: code writes the answer at 0 tokens. on_novelty: a model only for a new situation. always: a model every time. Deterministic rules: a code handler. Findings that need a model are batched per agent and skill.
+rules · Rule scan — The response policy covers 38 checks. The core scan runs 28 rules. Separate monitors check 6 types of operational events and 4 pacing conditions. A finding that already has a ticket for the same incident is not dispatched again.
+pol · LLM policy — Of those 38 checks, 24 use a template, 8 call a model only for a new finding and 6 call a model every time. Deterministic rules: a code handler. Findings that need a model are batched per agent and skill.
 disc · Discovery gate — For each profile with a proactive_schedule: is it due, is the monthly token budget left, is the prompt free of customer data. Dry-run by default.
 spec · Specialist call — The accountable specialist answers inside run_with_verification_loop. Reactive findings reach the same loop through the monitor.
 hyp · Hypothesis cards — The model proposes opportunity cards through read-only analysis. Every card starts as AI_HYPOTHESIS and may not contain numbers or customer data.
@@ -542,18 +542,18 @@ tick · HITL ticket — OPPORTUNITY_REVIEW for promoted cards; ACTION or change-
           <text data-detail="context" x="839" y="400" class="t-muted" font-size="8.5" text-anchor="start" data-card-width="170">due, budget, data scan</text>
         </g>
 
-        <g id="node-rules" data-node-id="rules" data-node-detail="Threshold rules on computed metrics (for example fleet over 92%, EU POAS under 1.25, US CPA over 45 USD, SRM). A finding that already has a ticket for the same incident is not dispatched again." data-node-label="Rule scan" tabindex="0" role="button" aria-label="Focus Rule scan, 28 rules, pacing, incidents, Deterministic (0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="28 rules, pacing, incidents" data-node-context="Deterministic (0 tokens)" data-node-card="">
-          <title>Rule scan · 28 rules, pacing, incidents · Deterministic (0 tokens)</title>
+        <g id="node-rules" data-node-id="rules" data-node-detail="The response policy covers 38 checks. The core scan runs 28 rules. Separate monitors check 6 types of operational events and 4 pacing conditions. A finding that already has a ticket for the same incident is not dispatched again." data-node-label="Rule scan" tabindex="0" role="button" aria-label="Focus Rule scan, 28 core rules + 10 monitors, Deterministic (0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="28 core rules + 10 monitors" data-node-context="Deterministic (0 tokens)" data-node-card="">
+          <title>Rule scan · 28 core rules + 10 monitors · Deterministic (0 tokens)</title>
           <rect x="474" y="358" width="200" height="60" rx="8" class="c-mask"/>
           <rect x="474" y="358" width="200" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(481.6666666666667 382.6666666666667) scale(0.6666666666666666)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
           <text data-node-label="" data-detail-anchor="" x="499" y="383.5" class="t-primary" font-size="12" font-weight="600" text-anchor="start" data-card-width="170">Rule scan</text>
-          <text data-detail="context" x="499" y="400" class="t-muted" font-size="8.5" text-anchor="start" data-card-width="170">28 rules, pacing, incidents</text>
+          <text data-detail="context" x="499" y="400" class="t-muted" font-size="8.5" text-anchor="start" data-card-width="170">28 core rules + 10 monitors</text>
         </g>
 
-        <g id="node-pol" data-node-id="pol" data-node-detail="template: code writes the answer at 0 tokens. on_novelty: a model only for a new situation. always: a model every time. Deterministic rules: a code handler. Findings that need a model are batched per agent and skill." data-node-label="LLM policy" tabindex="0" role="button" aria-label="Focus LLM policy, template, novelty, always, Deterministic (0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="template, novelty, always" data-node-context="Deterministic (0 tokens)" data-node-card="">
+        <g id="node-pol" data-node-id="pol" data-node-detail="Of those 38 checks, 24 use a template, 8 call a model only for a new finding and 6 call a model every time. Deterministic rules: a code handler. Findings that need a model are batched per agent and skill." data-node-label="LLM policy" tabindex="0" role="button" aria-label="Focus LLM policy, template, novelty, always, Deterministic (0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="template, novelty, always" data-node-context="Deterministic (0 tokens)" data-node-card="">
           <title>LLM policy · template, novelty, always · Deterministic (0 tokens)</title>
           <rect x="134" y="358" width="200" height="60" rx="8" class="c-mask"/>
           <rect x="134" y="358" width="200" height="60" rx="8" class="c-backend" data-animate="node" style="--step:12" stroke-width="1.5"/>

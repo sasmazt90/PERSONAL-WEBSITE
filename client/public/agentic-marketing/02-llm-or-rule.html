@@ -361,7 +361,7 @@ html[data-embed="true"] .workflows{display:none}
         <title id="archify-diagram-title">Rules and language models</title>
         <desc id="archify-diagram-description">A workflow diagram of the marketing workflow.
 fired · Rule fires — A threshold rule fires (for example T01 fleet over 92%, T03 EU POAS below 1.25). Detection never calls a model. A finding that already has a ticket for the same incident is not dispatched again.
-mode · LLM policy — Each rule has a fixed mode in config/llm_policy.json: 24 template, 8 on_novelty, 6 always. Unknown rules default to template. Rules tagged deterministic skip the LLM path and use a code handler. Findings that need a model are batched per agent, skill and scope.
+mode · LLM policy — The response policy covers 38 checks. The core scan runs 28 rules. Separate monitors check 6 types of operational events and 4 pacing conditions. Of those 38 checks, 24 use a template, 8 call a model only for a new finding and 6 call a model every time. Unknown rules default to template. Rules tagged deterministic skip the LLM path and use a code handler. Findings that need a model are batched per agent, skill and scope.
 tmpl · Template or handler — Template rules: the text is rendered by code. Deterministic rules (for example T06 SRM) use a code handler that opens a ticket and records &#39;answered at 0 tokens&#39;. render_template raises if it would add a figure that is not in the trigger summary, so a template can never invent a number.
 nov · Novelty check — A finding is worth a model call only if no human-approved prior with the same fingerprint exists inside the TTL. Dry-run, demo and unlabelled approvals never count as a prior in production.
 tier · Tier selection — Order: task type, rule, skill, agent default. More than one region moves the call up a tier. Triage is Haiku-class (300 output tokens), analyst Sonnet-class (600), strategist Opus-class (1,000).
@@ -475,15 +475,15 @@ tick · HITL ticket — A template rule that is a live mutation, CRITICAL or rev
           <text data-detail="context" x="46" y="159.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="80"><tspan x="46" dy="-8.5">or a task </tspan><tspan x="46" dy="17">arrives</tspan></text>
         </g>
 
-        <g id="node-mode" data-node-id="mode" data-node-detail="Each rule has a fixed mode in config/llm_policy.json: 24 template, 8 on_novelty, 6 always. Unknown rules default to template. Rules tagged deterministic skip the LLM path and use a code handler. Findings that need a model are batched per agent, skill and scope." data-node-label="LLM policy" tabindex="0" role="button" aria-label="Focus LLM policy, mode per rule, Policy choice (code, 0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="mode per rule" data-node-context="Policy choice (code, 0 tokens)" data-node-card="">
-          <title>LLM policy · mode per rule · Policy choice (code, 0 tokens)</title>
+        <g id="node-mode" data-node-id="mode" data-node-detail="The response policy covers 38 checks. The core scan runs 28 rules. Separate monitors check 6 types of operational events and 4 pacing conditions. Of those 38 checks, 24 use a template, 8 call a model only for a new finding and 6 call a model every time. Unknown rules default to template. Rules tagged deterministic skip the LLM path and use a code handler. Findings that need a model are batched per agent, skill and scope." data-node-label="LLM policy" tabindex="0" role="button" aria-label="Focus LLM policy, 38 checks, Policy choice (code, 0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="38 checks" data-node-context="Policy choice (code, 0 tokens)" data-node-card="">
+          <title>LLM policy · 38 checks · Policy choice (code, 0 tokens)</title>
           <rect x="40" y="262" width="92" height="86" rx="8" class="c-mask"/>
           <rect x="40" y="262" width="92" height="86" rx="8" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
           <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(49 290.5) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g></g>
           <text data-node-label="" data-detail-anchor="" x="69" y="300.5" class="t-primary" font-size="11" font-weight="600" text-anchor="start" data-card-width="57"><tspan x="69" dy="-8.5">LLM </tspan><tspan x="69" dy="17">policy</tspan></text>
-          <text data-detail="context" x="46" y="325.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="80">mode per rule</text>
+          <text data-detail="context" x="46" y="325.5" class="t-muted" font-size="8" text-anchor="start" data-card-width="80">38 checks</text>
         </g>
 
         <g id="node-nov" data-node-id="nov" data-node-detail="A finding is worth a model call only if no human-approved prior with the same fingerprint exists inside the TTL. Dry-run, demo and unlabelled approvals never count as a prior in production." data-node-label="Novelty check" tabindex="0" role="button" aria-label="Focus Novelty check, fingerprint vs approved prior, Policy choice (code, 0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="fingerprint vs approved prior" data-node-context="Policy choice (code, 0 tokens)" data-node-card="">
@@ -869,13 +869,13 @@ tick · HITL ticket — A template rule that is a live mutation, CRITICAL or rev
       <div class="card">
         <div class="card-header">
           <div class="card-dot emerald"></div>
-          <h3>Rule modes</h3>
+          <h3>3 response modes for 38 checks</h3>
         </div>
         <ul>
-          <li>template: code answers, 0 tokens</li>
-          <li>on_novelty: LLM only for a new situation</li>
-          <li>always: LLM on every firing (T02, T07, T14, T15B, T16B, T20)</li>
-          <li>deterministic: code handler (for example T06 SRM)</li>
+          <li>28 core rules + 6 event monitors + 4 pacing monitors</li>
+          <li>24 use a template or a dedicated code handler</li>
+          <li>8 call a model only for new findings</li>
+          <li>6 call a model every time</li>
         </ul>
       </div>
 

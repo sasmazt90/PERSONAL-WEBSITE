@@ -364,10 +364,10 @@ t_od · On-demand — A person gives a brief through the Office, the CLI, the Ch
 t_re · Reactive — GitHub Actions run scripts/run_scheduled.py daily and hourly (05:23 to 21:23 UTC). The rule scan is deterministic; an agent is woken only for a fired rule whose policy needs a model.
 t_pro · Proactive — The daily opportunity_discovery job runs every profile whose proactive_schedule is due. The model writes at most 5 hypothesis cards per run, with no figures; code then verifies the evidence.
 route · Planner and router — Deterministic: scope parsing, task selection from concept rules, dynamic RACI with one accountable owner per unit, the services and human approvals the plan needs. It asks instead of guessing when scope or task is unclear. Routine single-owner work needs no Director model call.
-rules · Rule engine — A rule is a check, not an agent. Its mode is fixed in config/llm_policy.json: 24 template, 8 on_novelty, 6 always; rules tagged deterministic use a code handler. A finding that already has a ticket is not dispatched again.
+rules · Rule engine — The response policy covers 38 checks. The core scan runs 28 rules. Separate monitors check 6 types of operational events and 4 pacing conditions. Of those 38 checks, 24 use a template, 8 call a model only for a new finding and 6 call a model every time. A finding that already has a ticket is not dispatched again.
 data · Data and calc engine — Layer 1 and 2 of AGENTS.md, 0 tokens. Fixed source order (validated import, live connector, demo never in production), schema checks first, units and currencies normalized to EUR, every number (POAS, CM1-CM3, SRM, Z-test, MDE, fleet bands, O2O) computed in code, then compressed to key_findings of about 1,450 tokens.
 dir · Orchestrator — The Orchestrator calls a model for work it owns (cross-channel plan, budget allocation proposal). Merging verified specialist outputs is code: the merge step makes no model call. The Orchestrator grants no authority.
-spec · Specialists (LLM) — Each specialist loads only skills its IMPORTS.md lists and for which it holds a playbook role, answers in a fixed JSON contract (450 words max) and cites an evidence ID for every figure. Prompts are cached; the model tier rises one step after a rejection.
+spec · Specialists (LLM) — The 15 profiles include 14 specialists and one Orchestrator. Each specialist loads only skills its IMPORTS.md lists and for which it holds a playbook role, answers in a fixed JSON contract (450 words max) and cites an evidence ID for every figure. Prompts are cached; the model tier rises one step after a rejection.
 ver · verification-agent — The producer never verifies itself. Code checks provider status, secrets and PII, that every figure equals the evidence, the regional frame (US growth or EU POAS), O2O impact, the output contract and live-change intent. Up to 3 attempts, then a human ticket.
 fin · Finance Gate — Recomputes an action&#39;s finance figures from trusted evidence, never from the proposer&#39;s numbers (fleet band, POAS, live budget). A FIN or VAL block cannot be lifted by anyone, the Director included.
 exec · ActionExecutor — The one logged path to change a platform: scope, opportunity, finance, incident hold, secrets/PII, permission matrix (NEVER, WITH_APPROVAL, ALONE), holdout, idempotency, signed approval. Platform writes are dry-run by design for now: each change is gated, logged and paired with its rollback request, but not sent. Live changes require an enabled write adapter and the appropriate permissions.
@@ -523,15 +523,15 @@ out · Output, logs, memory — Approved output goes to agents/&lt;slug&gt;/outp
         </a>
 
 <a class="archify-drilldown-link" data-archify-drilldown="1" href="02-llm-or-rule.html?theme=dark" aria-label="LLM or rule?">
-                <g id="node-rules" data-node-id="rules" data-node-detail="A rule is a check, not an agent. Its mode is fixed in config/llm_policy.json: 24 template, 8 on_novelty, 6 always; rules tagged deterministic use a code handler. A finding that already has a ticket is not dispatched again." data-node-label="Rule engine" tabindex="0" role="button" aria-label="Focus Rule engine, 28 rules, pacing, llm_policy, 02 / Deterministic front (0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="28 rules, pacing, llm_policy" data-node-context="02 / Deterministic front (0 tokens)" data-node-drilldowns="[{&quot;href&quot;:&quot;02-llm-or-rule.html?theme=dark&quot;,&quot;label&quot;:&quot;LLM or rule?&quot;}]" data-node-card="">
-          <title>Rule engine · 28 rules, pacing, llm_policy · 02 / Deterministic front (0 tokens)</title>
+                <g id="node-rules" data-node-id="rules" data-node-detail="The response policy covers 38 checks. The core scan runs 28 rules. Separate monitors check 6 types of operational events and 4 pacing conditions. Of those 38 checks, 24 use a template, 8 call a model only for a new finding and 6 call a model every time. A finding that already has a ticket is not dispatched again." data-node-label="Rule engine" tabindex="0" role="button" aria-label="Focus Rule engine, 28 core rules + 10 monitors, 02 / Deterministic front (0 tokens)" aria-pressed="false" data-node-kind="backend" data-node-sublabel="28 core rules + 10 monitors" data-node-context="02 / Deterministic front (0 tokens)" data-node-drilldowns="[{&quot;href&quot;:&quot;02-llm-or-rule.html?theme=dark&quot;,&quot;label&quot;:&quot;LLM or rule?&quot;}]" data-node-card="">
+          <title>Rule engine · 28 core rules + 10 monitors · 02 / Deterministic front (0 tokens)</title>
           <rect x="265" y="242" width="126" height="58" rx="6" class="c-mask"/>
           <rect x="265" y="242" width="126" height="58" rx="6" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
           <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(274 256.5) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g></g>
           <text data-node-label="" data-detail-anchor="" x="294" y="266.5" class="t-primary" font-size="12.5" font-weight="600" text-anchor="start" data-card-width="91">Rule engine</text>
-          <text data-detail="context" x="271" y="283" class="t-muted" font-size="8.6" text-anchor="start" data-card-width="100" textLength="100" lengthAdjust="spacingAndGlyphs">28 rules, pacing, llm_policy</text>
+          <text data-detail="context" x="271" y="283" class="t-muted" font-size="8.6" text-anchor="start" data-card-width="100" textLength="100" lengthAdjust="spacingAndGlyphs">28 core rules + 10 monitors</text>
           <g class="archify-drilldown-mark" data-detail="fine" transform="translate(380 289)" aria-hidden="true">
           <circle r="6" class="archify-drilldown-mark-disc"/>
           <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
@@ -569,15 +569,15 @@ out · Output, logs, memory — Approved output goes to agents/&lt;slug&gt;/outp
         </g>
         </g>
 
-        <g id="node-spec" data-node-id="spec" data-node-detail="Each specialist loads only skills its IMPORTS.md lists and for which it holds a playbook role, answers in a fixed JSON contract (450 words max) and cites an evidence ID for every figure. Prompts are cached; the model tier rises one step after a rejection." data-node-label="Specialists (LLM)" tabindex="0" role="button" aria-label="Focus Specialists (LLM), 13 channel and function agents, 03 / Agentic layer (LLM)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="13 channel and function agents" data-node-context="03 / Agentic layer (LLM)" data-node-drilldowns="[{&quot;href&quot;:&quot;05-agent-skills.html?theme=dark&quot;,&quot;label&quot;:&quot;Agents and skills&quot;},{&quot;href&quot;:&quot;04-agent-network.html?theme=dark&quot;,&quot;label&quot;:&quot;How agents connect&quot;},{&quot;href&quot;:&quot;07-context-cost.html?theme=dark&quot;,&quot;label&quot;:&quot;Context and cost&quot;}]" data-node-card="">
-          <title>Specialists (LLM) · 13 channel and function agents · 03 / Agentic layer (LLM)</title>
+        <g id="node-spec" data-node-id="spec" data-node-detail="The 15 profiles include 14 specialists and one Orchestrator. Each specialist loads only skills its IMPORTS.md lists and for which it holds a playbook role, answers in a fixed JSON contract (450 words max) and cites an evidence ID for every figure. Prompts are cached; the model tier rises one step after a rejection." data-node-label="Specialists (LLM)" tabindex="0" role="button" aria-label="Focus Specialists (LLM), 14 specialist profiles, 03 / Agentic layer (LLM)" aria-pressed="false" data-node-kind="cloud" data-node-sublabel="14 specialist profiles" data-node-context="03 / Agentic layer (LLM)" data-node-drilldowns="[{&quot;href&quot;:&quot;05-agent-skills.html?theme=dark&quot;,&quot;label&quot;:&quot;Agents and skills&quot;},{&quot;href&quot;:&quot;04-agent-network.html?theme=dark&quot;,&quot;label&quot;:&quot;How agents connect&quot;},{&quot;href&quot;:&quot;07-context-cost.html?theme=dark&quot;,&quot;label&quot;:&quot;Context and cost&quot;}]" data-node-card="">
+          <title>Specialists (LLM) · 14 specialist profiles · 03 / Agentic layer (LLM)</title>
           <rect x="561" y="346.5" width="134" height="77" rx="6" class="c-mask"/>
           <rect x="561" y="346.5" width="134" height="77" rx="6" class="c-cloud" data-animate="node" style="--step:3" stroke-width="1.5"/>
           <g data-sigil-anchor="" data-detail-anchor=""><g aria-hidden="true" data-semantic-sigil="cloud" class="semantic-sigil s-cloud" transform="translate(570 370.5) scale(0.75)"><rect class="sigil-badge" x="-4" y="-4" width="24" height="24" rx="6.5"/>
             <path d="M4.3 12.5h7.3a2.4 2.4 0 0 0 .2-4.8 4 4 0 0 0-7.5-1.3A3.1 3.1 0 0 0 4.3 12.5Z"/>
           </g></g>
           <text data-node-label="" data-detail-anchor="" x="590" y="380.5" class="t-primary" font-size="9.5" font-weight="600" text-anchor="start" data-card-width="99">Specialists (LLM)</text>
-          <text data-detail="context" x="567" y="397" class="t-muted" font-size="8.6" text-anchor="start" data-card-width="122" textLength="122" lengthAdjust="spacingAndGlyphs">13 channel and function agents</text>
+          <text data-detail="context" x="567" y="397" class="t-muted" font-size="8.6" text-anchor="start" data-card-width="122" textLength="122" lengthAdjust="spacingAndGlyphs">14 specialist profiles</text>
           <g class="archify-drilldown-mark" data-detail="fine" transform="translate(684 412.5)" aria-hidden="true">
           <circle r="6" class="archify-drilldown-mark-disc"/>
           <path d="M-1.8 -1.6 L2.4 0 L-1.8 1.6" fill="none" class="archify-drilldown-mark-arrow"/>
@@ -990,8 +990,8 @@ out · Output, logs, memory — Approved output goes to agents/&lt;slug&gt;/outp
           <h3>When is an LLM called?</h3>
         </div>
         <ul>
-          <li>Only when deterministic code cannot answer</li>
-          <li>Rule mode template: code answers. on_novelty: only a new situation. always: every firing</li>
+          <li>The response policy covers 38 checks. The core scan runs 28 rules. Separate monitors check 6 types of operational events and 4 pacing conditions.</li>
+          <li>Of those 38 checks, 24 use a template, 8 call a model only for a new finding and 6 call a model every time.</li>
           <li>Default run is dry-run; a live model call needs --live-llm and credentials</li>
         </ul>
       </div>
